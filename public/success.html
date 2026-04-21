@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¡Compra completada! – PromptsIA</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #0f0f0f;
+      --surface:  #1a1a1a;
+      --border:   #2a2a2a;
+      --accent:   #7c3aed;
+      --text:     #f5f5f5;
+      --muted:    #a1a1aa;
+      --green:    #22c55e;
+      --radius:   12px;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.5rem;
+      line-height: 1.6;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 3rem 2.5rem;
+      max-width: 520px;
+      width: 100%;
+      text-align: center;
+    }
+
+    /* ── States ── */
+    .state { display: none; flex-direction: column; align-items: center; gap: 1.25rem; }
+    .state.active { display: flex; }
+
+    /* Loading state */
+    .spinner-ring {
+      width: 56px; height: 56px;
+      border: 3px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin .8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading-text { color: var(--muted); font-size: .95rem; }
+
+    /* Success state */
+    .success-icon {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: rgba(34,197,94,.12);
+      border: 2px solid rgba(34,197,94,.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: pop .4s cubic-bezier(.175,.885,.32,1.275);
+    }
+    @keyframes pop {
+      from { transform: scale(0); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+    .success-icon svg { animation: check-draw .5s ease .2s both; }
+    @keyframes check-draw {
+      from { stroke-dashoffset: 50; opacity: 0; }
+      to   { stroke-dashoffset: 0;  opacity: 1; }
+    }
+
+    h1 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      letter-spacing: -.03em;
+    }
+
+    .message {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 380px;
+    }
+    .message strong { color: var(--text); }
+
+    .email-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      background: rgba(124,58,237,.12);
+      border: 1px solid rgba(124,58,237,.3);
+      color: #a78bfa;
+      padding: .55rem 1.1rem;
+      border-radius: 8px;
+      font-size: .9rem;
+      font-weight: 600;
+      word-break: break-all;
+    }
+
+    .steps {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      text-align: left;
+    }
+    .steps-title {
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: .85rem;
+    }
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: .75rem;
+      padding: .4rem 0;
+    }
+    .step + .step { border-top: 1px solid var(--border); }
+    .step-num {
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      background: rgba(124,58,237,.18);
+      color: #a78bfa;
+      font-size: .72rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: .15rem;
+    }
+    .step p { font-size: .88rem; color: var(--muted); }
+    .step p strong { color: var(--text); }
+
+    .btn-home {
+      display: inline-block;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: .65rem 1.5rem;
+      border-radius: var(--radius);
+      font-size: .9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: border-color .2s, color .2s;
+    }
+    .btn-home:hover { border-color: var(--accent); color: var(--text); }
+
+    /* Error state */
+    .error-icon {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: rgba(239,68,68,.1);
+      border: 2px solid rgba(239,68,68,.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+    }
+    .error-msg { color: #f87171; font-size: .9rem; }
+    .btn-retry {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: .75rem 1.75rem;
+      border-radius: var(--radius);
+      font-size: .95rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background .2s;
+    }
+    .btn-retry:hover { background: #6d28d9; }
+
+    footer {
+      margin-top: 2.5rem;
+      font-size: .78rem;
+      color: #52525b;
+      text-align: center;
+    }
+    footer a { color: #71717a; text-decoration: none; }
+    footer a:hover { color: var(--text); }
+
+    @media (max-width: 480px) {
+      .card { padding: 2rem 1.4rem; }
+      h1 { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+
+    <!-- LOADING STATE -->
+    <div class="state active" id="state-loading">
+      <div class="spinner-ring"></div>
+      <p class="loading-text">Verificando tu compra…</p>
+    </div>
+
+    <!-- SUCCESS STATE -->
+    <div class="state" id="state-success">
+      <div class="success-icon">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none"
+             stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+             style="stroke-dasharray:50; stroke-dashoffset:0;">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+      </div>
+      <h1>¡Gracias por tu compra!</h1>
+      <p class="message">
+        Hemos enviado el enlace de descarga a tu email:
+      </p>
+      <div class="email-badge" id="email-display">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <span id="email-text">cargando…</span>
+      </div>
+      <div class="steps">
+        <p class="steps-title">Próximos pasos</p>
+        <div class="step">
+          <div class="step-num">1</div>
+          <p><strong>Revisa tu bandeja de entrada</strong> — el email llega en menos de 2 minutos.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <p>Haz clic en el <strong>enlace de descarga</strong> del email para obtener el PDF.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <p><strong>Abre un prompt</strong> en ChatGPT, Claude o Gemini y empieza a ahorrar tiempo.</p>
+        </div>
+      </div>
+      <a href="/" class="btn-home">Volver al inicio</a>
+    </div>
+
+    <!-- ERROR STATE -->
+    <div class="state" id="state-error">
+      <div class="error-icon">⚠</div>
+      <h1 style="font-size:1.5rem;">No pudimos verificar tu compra</h1>
+      <p class="error-msg" id="error-detail">
+        No te preocupes — si el pago se procesó correctamente, recibirás el email de descarga igualmente.
+      </p>
+      <p class="message" style="font-size:.85rem;">
+        Si no recibes nada en 10 minutos, escríbenos a
+        <a href="mailto:hola@promptsia.es" style="color:#a78bfa;">hola@promptsia.es</a>
+      </p>
+      <a href="/" class="btn-retry">Volver al inicio</a>
+    </div>
+
+  </div>
+
+  <footer>
+    <p><a href="/">PromptsIA</a> &nbsp;·&nbsp; <a href="mailto:hola@promptsia.es">hola@promptsia.es</a></p>
+  </footer>
+
+  <script>
+    function showState(id) {
+      document.querySelectorAll('.state').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    async function verifySession() {
+      const params = new URLSearchParams(window.location.search);
+      const sessionId = params.get('session_id');
+
+      if (!sessionId) {
+        showState('state-error');
+        document.getElementById('error-detail').textContent =
+          'No se encontró el identificador de sesión en la URL.';
+        return;
+      }
+
+      try {
+        const res = await fetch('/api/verify-session?session_id=' + encodeURIComponent(sessionId));
+
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+
+        const data = await res.json();
+
+        if (data.email) {
+          document.getElementById('email-text').textContent = data.email;
+        } else {
+          document.getElementById('email-display').style.display = 'none';
+        }
+
+        showState('state-success');
+
+      } catch (err) {
+        console.error('Verify error:', err);
+        showState('state-error');
+      }
+    }
+
+    // Start verification when page loads
+    verifySession();
+  </script>
+
+</body>
+</html>

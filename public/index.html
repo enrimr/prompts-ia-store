@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>50 Prompts de IA para multiplicar tu productividad</title>
+  <meta name="description" content="Consigue 50 prompts de IA listos para usar, diseñados para profesionales y emprendedores que quieren ahorrar tiempo y obtener mejores resultados." />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0f0f0f;
+      --surface:   #1a1a1a;
+      --border:    #2a2a2a;
+      --accent:    #7c3aed;
+      --accent-h:  #6d28d9;
+      --text:      #f5f5f5;
+      --muted:     #a1a1aa;
+      --radius:    12px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 2rem;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: rgba(15,15,15,.92);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+    }
+    .logo {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -.02em;
+    }
+    .logo span { color: var(--accent); }
+    .nav-cta {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: .55rem 1.25rem;
+      border-radius: 8px;
+      font-size: .9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .2s;
+      text-decoration: none;
+    }
+    .nav-cta:hover { background: var(--accent-h); }
+
+    /* ── HERO ── */
+    .hero {
+      text-align: center;
+      padding: 5rem 1.5rem 4rem;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(124,58,237,.18);
+      color: #a78bfa;
+      border: 1px solid rgba(124,58,237,.35);
+      padding: .3rem .9rem;
+      border-radius: 999px;
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -.03em;
+      line-height: 1.15;
+      margin-bottom: 1.25rem;
+    }
+    h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+    .subheadline {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      color: var(--muted);
+      max-width: 560px;
+      margin: 0 auto 2.5rem;
+    }
+    .cta-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .75rem;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 1rem 2.25rem;
+      border-radius: var(--radius);
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .2s, transform .15s, box-shadow .2s;
+      box-shadow: 0 4px 24px rgba(124,58,237,.35);
+      letter-spacing: -.01em;
+      min-width: 280px;
+      justify-content: center;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-h);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(124,58,237,.45);
+    }
+    .btn-primary:disabled { opacity: .7; cursor: not-allowed; transform: none; }
+    .btn-primary .spinner {
+      width: 18px; height: 18px;
+      border: 2px solid rgba(255,255,255,.35);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+      display: none;
+    }
+    .btn-primary.loading .spinner { display: block; }
+    .btn-primary.loading .btn-text { opacity: .7; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .guarantee {
+      font-size: .8rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+    }
+    .guarantee svg { flex-shrink: 0; }
+
+    /* ── SOCIAL PROOF BAR ── */
+    .proof-bar {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+    }
+    .proof-item {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      font-size: .9rem;
+      color: var(--muted);
+    }
+    .proof-item strong { color: var(--text); }
+    .avatars {
+      display: flex;
+    }
+    .avatars span {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .65rem;
+      font-weight: 700;
+      margin-left: -6px;
+    }
+    .avatars span:first-child { margin-left: 0; }
+
+    /* ── SECTIONS COMMON ── */
+    section { padding: 4rem 1.5rem; }
+    .container { max-width: 860px; margin: 0 auto; }
+    .section-label {
+      text-align: center;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: .75rem;
+    }
+    .section-title {
+      text-align: center;
+      font-size: clamp(1.5rem, 3.5vw, 2.1rem);
+      font-weight: 800;
+      letter-spacing: -.03em;
+      margin-bottom: .75rem;
+    }
+    .section-sub {
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+      max-width: 540px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ── BENEFITS ── */
+    .benefits { background: var(--bg); }
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+    .benefit-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem 1.5rem;
+      transition: border-color .2s;
+    }
+    .benefit-card:hover { border-color: var(--accent); }
+    .benefit-icon {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      background: rgba(124,58,237,.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+    }
+    .benefit-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: .5rem;
+      letter-spacing: -.02em;
+    }
+    .benefit-card p { font-size: .9rem; color: var(--muted); }
+
+    /* ── SAMPLE PROMPTS ── */
+    .samples { background: var(--surface); }
+    .prompts-list {
+      display: flex;
+      flex-direction: column;
+      gap: .75rem;
+      margin-bottom: 2.5rem;
+    }
+    .prompt-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.1rem 1.4rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      transition: border-color .2s;
+    }
+    .prompt-item:hover { border-color: rgba(124,58,237,.5); }
+    .prompt-num {
+      font-size: .75rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(124,58,237,.12);
+      border-radius: 6px;
+      padding: .2rem .55rem;
+      flex-shrink: 0;
+      margin-top: .1rem;
+    }
+    .prompt-content { flex: 1; }
+    .prompt-title {
+      font-size: .95rem;
+      font-weight: 600;
+      margin-bottom: .25rem;
+    }
+    .prompt-preview {
+      font-size: .82rem;
+      color: var(--muted);
+      font-family: 'Menlo', 'Courier New', monospace;
+      background: rgba(255,255,255,.03);
+      border-radius: 6px;
+      padding: .4rem .7rem;
+      margin-top: .35rem;
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    .prompt-preview::after {
+      content: '';
+      position: absolute;
+      right: 0; top: 0; bottom: 0;
+      width: 60px;
+      background: linear-gradient(to right, transparent, var(--bg));
+    }
+    .prompt-lock {
+      font-size: .75rem;
+      color: #6b7280;
+      display: flex;
+      align-items: center;
+      gap: .3rem;
+      margin-top: .4rem;
+    }
+    .samples-cta { text-align: center; }
+    .samples-note { color: var(--muted); font-size: .85rem; margin-top: .75rem; }
+
+    /* ── FAQ ── */
+    .faq { background: var(--bg); }
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: .75rem;
+      max-width: 660px;
+      margin: 0 auto;
+    }
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: border-color .2s;
+    }
+    details[open] { border-color: rgba(124,58,237,.4); }
+    summary {
+      padding: 1.1rem 1.4rem;
+      font-weight: 600;
+      font-size: .95rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: '+';
+      font-size: 1.3rem;
+      font-weight: 300;
+      color: var(--accent);
+      transition: transform .2s;
+      flex-shrink: 0;
+      margin-left: 1rem;
+    }
+    details[open] summary::after { content: '−'; }
+    .faq-body {
+      padding: 0 1.4rem 1.1rem;
+      color: var(--muted);
+      font-size: .9rem;
+      line-height: 1.7;
+    }
+
+    /* ── FINAL CTA ── */
+    .final-cta {
+      background: linear-gradient(135deg, rgba(124,58,237,.12) 0%, rgba(15,15,15,0) 60%);
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 5rem 1.5rem;
+    }
+    .price-tag {
+      display: inline-block;
+      font-size: 3rem;
+      font-weight: 800;
+      letter-spacing: -.04em;
+      color: var(--text);
+      margin: 1rem 0;
+    }
+    .price-tag sup { font-size: 1.3rem; vertical-align: top; margin-top: .6rem; font-weight: 700; }
+    .price-note { color: var(--muted); font-size: .85rem; margin-bottom: 2rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: .82rem;
+    }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--text); }
+    .footer-links { display: flex; gap: 1.5rem; justify-content: center; margin-bottom: .75rem; }
+
+    /* ── ERROR TOAST ── */
+    #error-toast {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(120%);
+      background: #7f1d1d;
+      color: #fca5a5;
+      border: 1px solid #991b1b;
+      padding: .75rem 1.4rem;
+      border-radius: var(--radius);
+      font-size: .88rem;
+      font-weight: 500;
+      z-index: 999;
+      transition: transform .3s ease;
+      white-space: nowrap;
+    }
+    #error-toast.show { transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 600px) {
+      nav { padding: 1rem 1.25rem; }
+      .proof-bar { gap: 1.25rem; }
+      .price-tag { font-size: 2.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="/" class="logo">Prompts<span>IA</span></a>
+    <button class="nav-cta" onclick="handleCheckout(this)">Comprar por 9,97&nbsp;€</button>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="badge">Pack profesional · Edición 2025</div>
+    <h1>50 Prompts de IA para <em>multiplicar</em> tu productividad</h1>
+    <p class="subheadline">
+      Instrucciones listas para usar con ChatGPT, Claude o Gemini. Diseñadas para emprendedores y profesionales que quieren resultados reales, no respuestas genéricas.
+    </p>
+    <div class="cta-group">
+      <button class="btn-primary" id="hero-cta" onclick="handleCheckout(this)">
+        <span class="spinner"></span>
+        <span class="btn-text">Comprar ahora por 9,97&nbsp;€</span>
+      </button>
+      <span class="guarantee">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Pago seguro · Entrega instantánea por email
+      </span>
+    </div>
+  </header>
+
+  <!-- SOCIAL PROOF BAR -->
+  <div class="proof-bar">
+    <div class="proof-item">
+      <div class="avatars">
+        <span>MR</span><span>AL</span><span>CP</span><span>JL</span><span>SV</span>
+      </div>
+      <div><strong>+200 compradores</strong> ya lo usan</div>
+    </div>
+    <div class="proof-item">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b" stroke="none"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b" stroke="none"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b" stroke="none"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b" stroke="none"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b" stroke="none"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      <span><strong>4,9/5</strong> valoración media</span>
+    </div>
+    <div class="proof-item">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      <span>Descarga <strong>inmediata</strong></span>
+    </div>
+  </div>
+
+  <!-- BENEFITS -->
+  <section class="benefits">
+    <div class="container">
+      <p class="section-label">Por qué funciona</p>
+      <h2 class="section-title">Todo lo que necesitas para trabajar más rápido con IA</h2>
+      <p class="section-sub">Sin curvas de aprendizaje. Sin prueba y error. Copia, pega y obtén resultados profesionales al instante.</p>
+      <div class="benefits-grid">
+        <div class="benefit-card">
+          <div class="benefit-icon">⏱</div>
+          <h3>Ahorra horas cada semana</h3>
+          <p>Deja de escribir prompts desde cero. Cada instrucción está optimizada para obtener el mejor resultado en el menor tiempo posible.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">🎯</div>
+          <h3>Resultados de mayor calidad</h3>
+          <p>Prompts estructurados con contexto, rol y formato. La IA entiende exactamente lo que necesitas y entrega output profesional.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">📦</div>
+          <h3>Listos para usar hoy mismo</h3>
+          <p>Compatibles con ChatGPT, Claude y Gemini. Recibe el pack por email nada más completar la compra y empieza en minutos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAMPLE PROMPTS -->
+  <section class="samples">
+    <div class="container">
+      <p class="section-label">Vista previa</p>
+      <h2 class="section-title">5 prompts de los 50 incluidos</h2>
+      <p class="section-sub">Una muestra de lo que recibirás. El pack completo incluye 10 categorías con 5 prompts cada una.</p>
+
+      <div class="prompts-list">
+
+        <div class="prompt-item">
+          <span class="prompt-num">#01</span>
+          <div class="prompt-content">
+            <div class="prompt-title">Resumen ejecutivo de reunión</div>
+            <div class="prompt-preview">Actúa como un asistente ejecutivo experto. A partir de las siguientes notas de reunión, genera un resumen estructurado con: puntos clave, decisiones tomadas y próximos pasos con responsable…</div>
+            <div class="prompt-lock">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              Prompt completo en el pack
+            </div>
+          </div>
+        </div>
+
+        <div class="prompt-item">
+          <span class="prompt-num">#08</span>
+          <div class="prompt-content">
+            <div class="prompt-title">Plan de contenido mensual para redes sociales</div>
+            <div class="prompt-preview">Eres un estratega de contenido digital con 10 años de experiencia. Crea un calendario editorial de 30 días para [sector] dirigido a [audiencia objetivo]. Incluye: formato, tema, gancho y…</div>
+            <div class="prompt-lock">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              Prompt completo en el pack
+            </div>
+          </div>
+        </div>
+
+        <div class="prompt-item">
+          <span class="prompt-num">#17</span>
+          <div class="prompt-content">
+            <div class="prompt-title">Análisis DAFO con recomendaciones estratégicas</div>
+            <div class="prompt-preview">Como consultor estratégico de negocio, realiza un análisis DAFO completo para [empresa/proyecto]. Para cada cuadrante proporciona al menos 4 puntos específicos y, al final, sugiere…</div>
+            <div class="prompt-lock">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              Prompt completo en el pack
+            </div>
+          </div>
+        </div>
+
+        <div class="prompt-item">
+          <span class="prompt-num">#29</span>
+          <div class="prompt-content">
+            <div class="prompt-title">Email de ventas de alta conversión</div>
+            <div class="prompt-preview">Eres un copywriter especializado en email marketing B2B. Escribe un email de ventas para [producto/servicio] usando la estructura PAS (Problema–Agitación–Solución). El tono debe ser…</div>
+            <div class="prompt-lock">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              Prompt completo en el pack
+            </div>
+          </div>
+        </div>
+
+        <div class="prompt-item">
+          <span class="prompt-num">#44</span>
+          <div class="prompt-content">
+            <div class="prompt-title">Guión para vídeo de presentación de empresa</div>
+            <div class="prompt-preview">Actúa como guionista profesional especializado en vídeos corporativos. Escribe un guión de 90 segundos para [empresa] que transmita su propuesta de valor única. Estructura: gancho (0-10s)…</div>
+            <div class="prompt-lock">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              Prompt completo en el pack
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="samples-cta">
+        <button class="btn-primary" onclick="handleCheckout(this)">
+          <span class="spinner"></span>
+          <span class="btn-text">Obtener los 50 prompts por 9,97&nbsp;€</span>
+        </button>
+        <p class="samples-note">Descarga inmediata en PDF · Compatible con cualquier IA · Pago único</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq">
+    <div class="container">
+      <p class="section-label">Preguntas frecuentes</p>
+      <h2 class="section-title">Todo lo que necesitas saber</h2>
+      <div class="faq-list">
+
+        <details>
+          <summary>¿Con qué herramientas de IA son compatibles estos prompts?</summary>
+          <div class="faq-body">
+            Los prompts están diseñados y probados con <strong>ChatGPT (GPT-4o)</strong>, <strong>Claude (Anthropic)</strong> y <strong>Gemini (Google)</strong>. Funcionan con cualquier LLM moderno que entienda instrucciones en español. No necesitas ninguna suscripción de pago — el plan gratuito de ChatGPT es suficiente para la mayoría de ellos.
+          </div>
+        </details>
+
+        <details>
+          <summary>¿Cómo recibiré el pack tras la compra?</summary>
+          <div class="faq-body">
+            Inmediatamente después de completar el pago recibirás un email con el enlace de descarga. El archivo es un PDF de alta calidad que puedes guardar en tu ordenador, tablet o móvil. También podrás acceder a la descarga desde la página de confirmación.
+          </div>
+        </details>
+
+        <details>
+          <summary>¿Qué pasa si no me satisface el producto?</summary>
+          <div class="faq-body">
+            Ofrecemos una <strong>garantía de satisfacción de 14 días</strong>. Si el pack no cumple tus expectativas por cualquier motivo, escríbenos a <a href="mailto:hola@promptsia.es" style="color: #a78bfa;">hola@promptsia.es</a> y te devolvemos el importe sin preguntas. Así de sencillo.
+          </div>
+        </details>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final-cta">
+    <div class="container">
+      <p class="section-label">Empieza hoy</p>
+      <h2 class="section-title">Un único pago. Acceso para siempre.</h2>
+      <div class="price-tag"><sup>€</sup>9,97</div>
+      <p class="price-note">IVA incluido · Sin suscripción · Descarga instantánea</p>
+      <button class="btn-primary" onclick="handleCheckout(this)" style="margin: 0 auto;">
+        <span class="spinner"></span>
+        <span class="btn-text">Comprar ahora por 9,97&nbsp;€</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-links">
+      <a href="mailto:hola@promptsia.es">hola@promptsia.es</a>
+      <a href="#">Aviso legal</a>
+      <a href="#">Política de privacidad</a>
+    </div>
+    <p>&copy; 2025 PromptsIA &mdash; Todos los derechos reservados</p>
+  </footer>
+
+  <!-- ERROR TOAST -->
+  <div id="error-toast">Algo fue mal. Inténtalo de nuevo.</div>
+
+  <script>
+    async function handleCheckout(btn) {
+      // Prevent double-clicks: disable all CTA buttons
+      const allBtns = document.querySelectorAll('.btn-primary, .nav-cta');
+      allBtns.forEach(b => { b.disabled = true; });
+
+      // Show loading state on the clicked button
+      if (btn.classList.contains('btn-primary')) {
+        btn.classList.add('loading');
+      } else {
+        btn.textContent = 'Cargando…';
+      }
+
+      try {
+        const res = await fetch('/api/checkout', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ product: 'prompts-ia-50' }),
+        });
+
+        if (!res.ok) throw new Error('Server error ' + res.status);
+
+        const data = await res.json();
+
+        if (!data.url) throw new Error('No redirect URL received');
+
+        window.location.href = data.url;
+
+      } catch (err) {
+        console.error('Checkout error:', err);
+        showError('Algo fue mal al procesar el pago. Inténtalo de nuevo.');
+
+        // Re-enable buttons
+        allBtns.forEach(b => { b.disabled = false; });
+        if (btn.classList.contains('btn-primary')) {
+          btn.classList.remove('loading');
+        } else {
+          btn.textContent = 'Comprar por 9,97 €';
+        }
+      }
+    }
+
+    function showError(msg) {
+      const toast = document.getElementById('error-toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 4500);
+    }
+  </script>
+
+</body>
+</html>

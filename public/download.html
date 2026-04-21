@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tu descarga – PromptsIA</title>
+  <!-- Prevent indexing of this page -->
+  <meta name="robots" content="noindex, nofollow" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:      #0f0f0f;
+      --surface: #1a1a1a;
+      --border:  #2a2a2a;
+      --accent:  #7c3aed;
+      --accent-h:#6d28d9;
+      --text:    #f5f5f5;
+      --muted:   #a1a1aa;
+      --green:   #22c55e;
+      --radius:  12px;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.5rem;
+      line-height: 1.6;
+    }
+
+    /* ── Card ── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 3rem 2.5rem;
+      max-width: 520px;
+      width: 100%;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    /* ── Product icon ── */
+    .product-icon {
+      width: 80px; height: 80px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(124,58,237,.3) 0%, rgba(124,58,237,.08) 100%);
+      border: 1px solid rgba(124,58,237,.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.25rem;
+      animation: pop .45s cubic-bezier(.175,.885,.32,1.275);
+    }
+    @keyframes pop {
+      from { transform: scale(0); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -.03em;
+    }
+
+    .product-name {
+      font-size: .9rem;
+      color: var(--muted);
+      margin-top: -.75rem;
+    }
+    .product-name strong { color: #a78bfa; }
+
+    /* ── Download button ── */
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .65rem;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 1.05rem 2.25rem;
+      border-radius: var(--radius);
+      font-size: 1.1rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background .2s, transform .15s, box-shadow .2s;
+      box-shadow: 0 4px 24px rgba(124,58,237,.35);
+      width: 100%;
+      letter-spacing: -.01em;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-download:hover {
+      background: var(--accent-h);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(124,58,237,.45);
+    }
+    .btn-download:active { transform: translateY(0); }
+
+    /* Progress bar animation on click */
+    .btn-download::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: -100%; height: 3px;
+      width: 100%;
+      background: rgba(255,255,255,.4);
+      transition: none;
+    }
+    .btn-download.downloading::after {
+      left: 0;
+      transition: left 1.5s linear;
+    }
+
+    /* ── Warning box ── */
+    .warning {
+      width: 100%;
+      background: rgba(234,179,8,.06);
+      border: 1px solid rgba(234,179,8,.2);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: flex-start;
+      gap: .75rem;
+      text-align: left;
+    }
+    .warning svg { flex-shrink: 0; margin-top: .1rem; }
+    .warning p {
+      font-size: .88rem;
+      color: #ca8a04;
+    }
+    .warning p strong { color: #fbbf24; }
+
+    /* ── Info grid ── */
+    .info-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .75rem;
+    }
+    .info-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: .9rem 1rem;
+      text-align: left;
+    }
+    .info-label {
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: .25rem;
+    }
+    .info-value {
+      font-size: .9rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .divider {
+      width: 100%;
+      border: none;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── Instructions ── */
+    .instructions {
+      width: 100%;
+      text-align: left;
+    }
+    .instructions-title {
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: .85rem;
+    }
+    .instruction-step {
+      display: flex;
+      align-items: flex-start;
+      gap: .75rem;
+      padding: .4rem 0;
+    }
+    .instruction-step + .instruction-step { border-top: 1px solid var(--border); }
+    .step-num {
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      background: rgba(124,58,237,.15);
+      color: #a78bfa;
+      font-size: .72rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: .15rem;
+    }
+    .instruction-step p {
+      font-size: .88rem;
+      color: var(--muted);
+    }
+    .instruction-step p strong { color: var(--text); }
+
+    /* ── Support ── */
+    .support {
+      font-size: .82rem;
+      color: #52525b;
+    }
+    .support a {
+      color: #71717a;
+      text-decoration: none;
+    }
+    .support a:hover { color: var(--text); }
+
+    /* ── Download complete toast ── */
+    #dl-toast {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(120%);
+      background: #14532d;
+      color: #86efac;
+      border: 1px solid #166534;
+      padding: .7rem 1.4rem;
+      border-radius: var(--radius);
+      font-size: .88rem;
+      font-weight: 600;
+      z-index: 999;
+      transition: transform .3s ease;
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      white-space: nowrap;
+    }
+    #dl-toast.show { transform: translateX(-50%) translateY(0); }
+
+    footer {
+      margin-top: 2.5rem;
+      font-size: .78rem;
+      color: #52525b;
+      text-align: center;
+    }
+    footer a { color: #71717a; text-decoration: none; }
+    footer a:hover { color: var(--text); }
+
+    @media (max-width: 480px) {
+      .card { padding: 2rem 1.25rem; }
+      h1 { font-size: 1.4rem; }
+      .info-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <script>
+    // ─────────────────────────────────────────────
+    //  EDIT THIS URL to point to your actual file
+    // ─────────────────────────────────────────────
+    var DOWNLOAD_URL = 'https://tu-dominio.com/archivos/50-prompts-ia-productividad.pdf';
+    // ─────────────────────────────────────────────
+  </script>
+
+  <div class="card">
+
+    <div class="product-icon">📄</div>
+
+    <div>
+      <h1>Tu pack está listo</h1>
+      <p class="product-name"><strong>50 Prompts de IA para la Productividad</strong></p>
+    </div>
+
+    <a id="download-btn" class="btn-download" href="#" download onclick="handleDownload(event)">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="7 10 12 15 17 10"/>
+        <line x1="12" y1="15" x2="12" y2="3"/>
+      </svg>
+      Descargar PDF ahora
+    </a>
+
+    <div class="warning">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ca8a04" stroke-width="2">
+        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+        <line x1="12" y1="9" x2="12" y2="13"/>
+        <line x1="12" y1="17" x2="12.01" y2="17"/>
+      </svg>
+      <p>
+        <strong>Este enlace es personal, no lo compartas.</strong>
+        Fue generado exclusivamente para tu compra. Distribuirlo podría desactivar tu acceso.
+      </p>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-item">
+        <div class="info-label">Formato</div>
+        <div class="info-value">PDF</div>
+      </div>
+      <div class="info-item">
+        <div class="info-label">Prompts incluidos</div>
+        <div class="info-value">50 prompts</div>
+      </div>
+      <div class="info-item">
+        <div class="info-label">Compatible con</div>
+        <div class="info-value">ChatGPT · Claude · Gemini</div>
+      </div>
+      <div class="info-item">
+        <div class="info-label">Idioma</div>
+        <div class="info-value">Español</div>
+      </div>
+    </div>
+
+    <hr class="divider" />
+
+    <div class="instructions">
+      <p class="instructions-title">Cómo usar el pack</p>
+      <div class="instruction-step">
+        <div class="step-num">1</div>
+        <p><strong>Descarga y abre el PDF.</strong> Encontrarás los 50 prompts organizados por categoría.</p>
+      </div>
+      <div class="instruction-step">
+        <div class="step-num">2</div>
+        <p><strong>Elige un prompt</strong> según la tarea que necesitas realizar hoy.</p>
+      </div>
+      <div class="instruction-step">
+        <div class="step-num">3</div>
+        <p><strong>Copia y pega</strong> en ChatGPT, Claude o Gemini. Personaliza los campos entre [corchetes] con tu información.</p>
+      </div>
+      <div class="instruction-step">
+        <div class="step-num">4</div>
+        <p><strong>Obtén resultados profesionales</strong> en segundos. Sin prueba y error.</p>
+      </div>
+    </div>
+
+    <p class="support">
+      ¿Problemas con la descarga? Escríbenos a
+      <a href="mailto:hola@promptsia.es">hola@promptsia.es</a>
+    </p>
+
+  </div>
+
+  <footer>
+    <p><a href="/">PromptsIA</a> &nbsp;·&nbsp; <a href="mailto:hola@promptsia.es">hola@promptsia.es</a></p>
+  </footer>
+
+  <div id="dl-toast">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+    Descarga iniciada correctamente
+  </div>
+
+  <script>
+    // Set the real download URL from the variable defined above
+    (function () {
+      var btn = document.getElementById('download-btn');
+      if (typeof DOWNLOAD_URL !== 'undefined' && DOWNLOAD_URL) {
+        btn.href = DOWNLOAD_URL;
+      }
+    })();
+
+    function handleDownload(e) {
+      var btn = document.getElementById('download-btn');
+
+      // Add progress bar animation
+      btn.classList.add('downloading');
+
+      // Show toast
+      setTimeout(function () {
+        var toast = document.getElementById('dl-toast');
+        toast.classList.add('show');
+        setTimeout(function () {
+          toast.classList.remove('show');
+        }, 3500);
+      }, 600);
+
+      // Remove animation class after it completes so it can replay
+      setTimeout(function () {
+        btn.classList.remove('downloading');
+      }, 1600);
+    }
+  </script>
+
+</body>
+</html>
